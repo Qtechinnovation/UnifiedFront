@@ -226,6 +226,29 @@
       #btn-uninstall:hover {
         background-color: #e26161;
       }
+
+      #form-add-app {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .form-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      #input-title, #input-desc, input#input-icon {
+        font-size: 15px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: rgba(94, 93, 93, 0.555);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        border: rgba(51, 51, 51, 0.301) solid 2px;
+        color: #fff;
+      }
     </style>
 </head>
 <body>
@@ -272,14 +295,20 @@
     <div class="hero-card2">
       <form id="form-add-app">
         <h3>Import App Details</h3>
-        <label for="input-title">App Title</label>
-        <input type="text" id="input-title" required />
+        <div class="form-content">
+          <label for="input-title">App Title</label>
+          <input type="text" id="input-title" required />
+        </div>
 
-        <label for="input-desc">Description</label>
-        <textarea id="input-desc" rows="3" required></textarea>
+        <div class="form-content">
+          <label for="input-desc">Description</label>
+          <textarea id="input-desc" rows="3" required></textarea>
+        </div>
 
-        <label for="input-icon">App Icon (Image)</label>
-        <input type="file" id="input-icon" accept="image/*" required />
+        <div class="form-content">
+          <label for="input-icon">App Icon (Image)</label>
+          <input type="file" id="input-icon" accept="image/*" required />
+        </div>  
 
         <div class="dialog-actions">
           <button type="button" id="btn-cancel-add">Cancel</button>
