@@ -1,400 +1,801 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UnifiedLauncher</title>
-  <style>
-    :root {
-      --bg: #121212;
-      --surface: #1e1e1e;
-      --primary: #bb86fc;
-      --danger: #cf6679;
-      --text: #e0e0e0;
-      --border: #333;
-    }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    .centered {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex: 1;
-      gap: 16px;
-    }
-    button {
-      background: var(--primary);
-      color: #000;
-      border: none;
-      padding: 12px 24px;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-    button:hover { opacity: 0.9; }
-    .btn-danger {
-      background: var(--danger);
-      color: #000;
-    }
-    header {
-      padding: 16px 32px;
-      background: var(--surface);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 24px;
-      padding: 32px;
-    }
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .app-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
-    }
-    .app-card img {
-      width: 80px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 12px;
-    }
-    .app-card h3 { margin: 0; font-size: 16px; }
-    dialog {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      max-width: 400px;
-      width: 90%;
-    }
-    dialog::backdrop { background: rgba(0,0,0,0.7); }
-    form { display: flex; flex-direction: column; gap: 12px; }
-    input, textarea {
-      background: #2b2b2b;
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 8px;
-      border-radius: 6px;
-    }
-    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
-    .hidden { display: none !important; }
-  </style>
+<html>
+<head>  
+    <style>
+      .hidden { display: none !important; }
+
+      body {
+        background-color: black;
+        color: white;
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+
+      button {
+        background: #0003be;
+        color: #fff;
+        border: rgba(0, 5, 71, 0.301) solid 2px;
+        padding: 12px 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        font-size: 15px;
+      }
+
+      h1 {
+
+      }
+
+      button:hover {
+        background: #4244c9;
+      }
+
+      .view-centered {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        text-align: center;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      #setup-view {
+        background: radial-gradient(circle at center, #0003be 0%, #05052b 35%, #000000 55%);
+      }
+
+      #hero-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        text-align: center;
+        border-radius: 30px;
+        background-color: rgba(58, 58, 58, 0.555);
+        border: rgba(1, 7, 92, 0.301) solid 2px;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        padding: 80px;
+        max-height: 25vh;
+      }
+
+      #hero-card2 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        text-align: center;
+        border-radius: 30px;
+        background-color: rgba(58, 58, 58, 0.555);
+        border: rgba(1, 7, 92, 0.301) solid 2px;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        padding: 80px;
+        max-width: 50vw;
+      }
+
+      #reconnect-view, #launcher-view {
+        background-color: #000000;
+        background-image: radial-gradient(
+          circle at bottom right,
+          #0003be 0%,
+          #05052b 35%,
+          transparent 65%
+        );
+        background-attachment: fixed;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      .launcher-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px;
+      }
+
+      #header-right {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      #search-input {
+        font-size: 15px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: rgba(94, 93, 93, 0.555);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        border: rgba(51, 51, 51, 0.301) solid 2px;
+        color: #fff;
+      }
+
+      #search-input::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        opacity: 0.65;
+        transition: opacity 0.15s ease;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 14px 14px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+      }
+
+      #search-input::-webkit-search-cancel-button:hover {
+        opacity: 1;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 24px 16px;
+        padding: 24px;
+        width: 100vw; 
+        box-sizing: border-box;
+        margin: 0 auto;
+      }
+
+      .app-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: transform 0.15s ease-in-out;
+      }
+
+      .app-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .app-icon-wrapper {
+        position: relative;
+        width: 100%;
+      }
+
+      .app-icon {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 30px;
+        display: block;
+      }
+
+      .btn-manage {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(30, 30, 40, 0.75);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.15s ease-in-out, background-color 0.15s ease-in-out;
+      }
+
+      .app-card:hover .btn-manage,
+      .btn-manage:focus-visible {
+        opacity: 1;
+      }
+
+      .btn-manage:hover {
+        background: #4244c9;
+      }
+
+      .app-title {
+        margin: 10px 0 0;
+        font-size: 13px;
+        font-weight: 500;
+        text-align: center;
+        color: #e5e5e5;
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .detail-icon {
+        width: 96px;
+        height: 96px;
+        object-fit: cover;
+        border-radius: 18px;
+      }
+
+      dialog {
+        background-color: #00000000;
+        border-color: #00000000;
+        color: #fff;
+      }
+
+      #btn-uninstall {
+        background-color: #e43b3b;
+        border-color: #b1111194;
+      }
+
+      #btn-uninstall:hover {
+        background-color: #e26161;
+      }
+    </style>
 </head>
 <body>
 
-  <!-- Landing View -->
-  <div id="setup-view" class="centered">
-    <button id="btn-select-dir">Select Apps Directory</button>
-  </div>
+  <!-- View 1: Initial Folder Setup -->
+  <section id="setup-view" class="view-centered">
+    <div id="hero-card">
+      <h1>UnifiedLauncher</h1>
+      <p>Select a local directory to store and launch your web apps.</p>
+      <button id="btn-select-dir">Select Apps Directory</button>
+    </div>
+  </section>
 
-  <!-- Reconnect View (Prompted on next launch) -->
-  <div id="reconnect-view" class="centered hidden">
-    <h2>Restore Apps Directory</h2>
-    <p>Grant permission to access your saved apps folder.</p>
-    <button id="btn-reconnect">Grant Directory Access</button>
-  </div>
+  <!-- View 2: Reconnect Permission Prompt -->
+  <section id="reconnect-view" class="view-centered hidden">
+    <div id="hero-card">
+      <h2>Restore Apps Directory</h2>
+      <p>Grant permission to access your saved apps folder.</p>
+      <button id="btn-reconnect">Grant Directory Access</button>
+    </div>
+  </section>
 
-  <!-- Main Launcher View -->
-  <div id="launcher-view" class="hidden">
-    <header>
+  <!-- View 3: Main Launcher -->
+  <main id="launcher-view" class="hidden">
+    <header class="launcher-header">
       <h2>UnifiedLauncher</h2>
-      <button id="btn-import">Import App</button>
+      <div id="header-right">
+        <input type="search" id="search-input" placeholder="Filter apps..." autocomplete="off" />
+        <button id="btn-import">Import App</button>
+      </div>
     </header>
-    <div id="apps-grid" class="grid"></div>
-  </div>
 
-  <!-- Add App Modal -->
+    <!-- Shown automatically when 0 apps match or exist -->
+    <div id="empty-state" class="empty-state hidden">
+      <p id="empty-state-msg">No apps installed yet. Click "Import App" to add your first HTML app.</p>
+    </div>
+
+    <!-- App Cards Grid -->
+    <div id="apps-grid" class="grid"></div>
+  </main>
+
+  <!-- Modal 1: Import App -->
   <dialog id="modal-add-app">
     <form id="form-add-app">
       <h3>Import App Details</h3>
-      <label>App Title</label>
+      <label for="input-title">App Title</label>
       <input type="text" id="input-title" required />
 
-      <label>Description</label>
+      <label for="input-desc">Description</label>
       <textarea id="input-desc" rows="3" required></textarea>
 
-      <label>App Icon (Image)</label>
+      <label for="input-icon">App Icon (Image)</label>
       <input type="file" id="input-icon" accept="image/*" required />
 
       <div class="dialog-actions">
         <button type="button" id="btn-cancel-add">Cancel</button>
-        <button type="submit">Save & Import</button>
+        <button type="submit">Save &amp; Import</button>
       </div>
     </form>
   </dialog>
 
-  <!-- App Info Modal -->
+  <!-- Modal 2: Manage / Info / Uninstall -->
   <dialog id="modal-app-detail">
-    <div style="text-align: center;">
-      <img id="detail-img" src="" style="width: 96px; height: 96px; border-radius: 12px; object-fit: cover;" />
+    <div id="hero-card2" class="detail-content">
+      <img id="detail-img" src="" alt="App Icon" class="detail-icon" />
       <h2 id="detail-title"></h2>
       <p id="detail-desc"></p>
-      <div class="dialog-actions" style="justify-content: center; flex-wrap: wrap;">
-        <button id="btn-launch">Launch App</button>
-        <button id="btn-uninstall" class="btn-danger">Uninstall</button>
-        <button id="btn-close-detail">Close</button>
+      <div class="dialog-actions">
+        <button type="button" id="btn-launch">Launch App</button>
+        <button type="button" id="btn-uninstall" class="btn-danger">Uninstall</button>
+        <button type="button" id="btn-close-detail">Close</button>
       </div>
     </div>
   </dialog>
 
   <script>
-    let dirHandle = null;
-    let pendingFileHandle = null;
-    let appsData = [];
-    let selectedApp = null;
+    // =========================================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================================
+    const State = {
+      dirHandle: null,
+      pendingFileHandle: null,
+      apps: [],
+      selectedApp: null
+    };
 
-    // --- IndexedDB for Directory Handle Persistence ---
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open('LauncherDB', 1);
-        req.onupgradeneeded = () => req.result.createObjectStore('handles');
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
+    // Fallback SVG icon if an untrusted apps.json contains an invalid or offline image URL
+    const FALLBACK_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">' +
+      '<rect width="80" height="80" rx="12" fill="#333"/>' +
+      '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#aaa" font-family="sans-serif" font-size="24">APP</text>' +
+      '</svg>'
+    );
 
-    async function saveDirectoryHandle(handle) {
-      const db = await openDB();
-      const tx = db.transaction('handles', 'readwrite');
-      tx.objectStore('handles').put(handle, 'appsDirectory');
-    }
+    // =========================================================================
+    // 2. VAULT DB (IndexedDB Persistence for Directory Handle)
+    // =========================================================================
+    const VaultDB = {
+      open() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open('LauncherDB', 1);
+          req.onupgradeneeded = () => req.result.createObjectStore('handles');
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      },
 
-    async function getDirectoryHandle() {
-      const db = await openDB();
-      const tx = db.transaction('handles', 'readonly');
-      return new Promise((resolve) => {
-        const req = tx.objectStore('handles').get('appsDirectory');
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => resolve(null);
-      });
-    }
+      async saveHandle(handle) {
+        const db = await this.open();
+        const tx = db.transaction('handles', 'readwrite');
+        tx.objectStore('handles').put(handle, 'appsDirectory');
+      },
 
-    // --- Application Initialization ---
-    window.addEventListener('DOMContentLoaded', async () => {
-      dirHandle = await getDirectoryHandle();
-      if (dirHandle) {
-        const status = await dirHandle.queryPermission({ mode: 'readwrite' });
-        if (status === 'granted') {
-          await loadAppsDirectory();
-        } else {
-          document.getElementById('setup-view').classList.add('hidden');
-          document.getElementById('reconnect-view').classList.remove('hidden');
-        }
+      async getHandle() {
+        const db = await this.open();
+        const tx = db.transaction('handles', 'readonly');
+        return new Promise((resolve) => {
+          const req = tx.objectStore('handles').get('appsDirectory');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
       }
-    });
+    };
 
-    document.getElementById('btn-reconnect').addEventListener('click', async () => {
-      const permission = await dirHandle.requestPermission({ mode: 'readwrite' });
-      if (permission === 'granted') {
-        document.getElementById('reconnect-view').classList.add('hidden');
-        await loadAppsDirectory();
-      }
-    });
+    // =========================================================================
+    // 3. SECURITY GUARD (Untrusted Manifest Validation)
+    // =========================================================================
+    const SecurityGuard = {
+      isValidIconUrl(url) {
+        if (typeof url !== 'string' || !url.trim()) return false;
+        const trimmed = url.trim();
 
-    // --- Directory Selection & Loading ---
-    document.getElementById('btn-select-dir').addEventListener('click', async () => {
-      try {
-        const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
-        
-        let hasAppsJson = false;
+        // Allow embedded base64/SVG data URLs
+        if (trimmed.startsWith('data:image/')) return true;
+
+        // Allow standard HTTPS remote URLs (blocks javascript:, file:, etc.)
         try {
-          await handle.getFileHandle('apps.json', { create: false });
-          hasAppsJson = true;
-        } catch (e) {
-          hasAppsJson = false;
+          const parsed = new URL(trimmed);
+          return parsed.protocol === 'https:';
+        } catch (_) {
+          return false;
+        }
+      },
+
+      // Validates raw parsed JSON from apps.json before the UI ever touches it
+      sanitizeManifest(rawData) {
+        if (!Array.isArray(rawData)) {
+          throw new Error('Manifest root must be a JSON array.');
         }
 
-        if (!hasAppsJson) {
-          const initConfirmed = confirm("Selected folder does not contain an 'apps.json' database. Would you like to initialize this folder for UnifiedFront?");
-          if (!initConfirmed) {
-            return; // Cancel setup if user rejects initialization
-          }
-        }
+        return rawData
+          .filter(item => item && typeof item === 'object')
+          .map(item => {
+            const title = typeof item.title === 'string' && item.title.trim()
+              ? item.title.trim()
+              : 'Untitled App';
 
-        dirHandle = handle;
-        await saveDirectoryHandle(dirHandle);
-        await initOrReadAppsJson();
-        showLauncherView();
-      } catch (err) {
-        console.error('Directory selection cancelled or failed:', err);
+            const description = typeof item.description === 'string'
+              ? item.description.trim()
+              : '';
+
+            // Prevent path traversal (e.g., "../secret.html") by ensuring it's a plain filename
+            const htmlFile = typeof item.htmlFile === 'string' && !item.htmlFile.includes('/') && !item.htmlFile.includes('\\')
+              ? item.htmlFile.trim()
+              : '';
+
+            const iconData = this.isValidIconUrl(item.iconData)
+              ? item.iconData.trim()
+              : FALLBACK_ICON;
+
+            return { title, description, iconData, htmlFile };
+          })
+          .filter(app => app.htmlFile.length > 0);
       }
-    });
+    };
 
-    async function loadAppsDirectory() {
-      await initOrReadAppsJson();
-      showLauncherView();
-    }
+    // =========================================================================
+    // 4. FILE STORE (Local Directory & apps.json Operations)
+    // =========================================================================
+    const FileStore = {
+      async loadManifest() {
+        let jsonFileHandle;
+        try {
+          jsonFileHandle = await State.dirHandle.getFileHandle('apps.json', { create: false });
+        } catch (err) {
+          // File does not exist yet -> initialize a fresh empty manifest
+          State.apps = [];
+          await this.saveManifest();
+          return;
+        }
 
-    async function initOrReadAppsJson() {
-      try {
-        const jsonFileHandle = await dirHandle.getFileHandle('apps.json', { create: true });
         const file = await jsonFileHandle.getFile();
         const content = await file.text();
-        if (content.trim()) {
-          appsData = JSON.parse(content);
-        } else {
-          appsData = [];
-          await writeAppsJson();
+
+        if (!content.trim()) {
+          State.apps = [];
+          await this.saveManifest();
+          return;
         }
-      } catch (e) {
-        appsData = [];
-        await writeAppsJson();
-      }
-    }
 
-    async function writeAppsJson() {
-      const jsonFileHandle = await dirHandle.getFileHandle('apps.json', { create: true });
-      const writable = await jsonFileHandle.createWritable();
-      await writable.write(JSON.stringify(appsData, null, 2));
-      await writable.close();
-    }
+        // Parse & sanitize strictly: if apps.json has a syntax error, DO NOT overwrite it!
+        const parsed = JSON.parse(content);
+        State.apps = SecurityGuard.sanitizeManifest(parsed);
+      },
 
-    function showLauncherView() {
-      document.getElementById('setup-view').classList.add('hidden');
-      document.getElementById('reconnect-view').classList.add('hidden');
-      document.getElementById('launcher-view').classList.remove('hidden');
-      renderGrid();
-    }
+      async saveManifest() {
+        const jsonFileHandle = await State.dirHandle.getFileHandle('apps.json', { create: true });
+        const writable = await jsonFileHandle.createWritable();
+        await writable.write(JSON.stringify(State.apps, null, 2));
+        await writable.close();
+      },
 
-    // --- Grid Rendering ---
-    function renderGrid() {
-      const grid = document.getElementById('apps-grid');
-      grid.innerHTML = '';
-      appsData.forEach((app) => {
-        const card = document.createElement('div');
-        card.className = 'app-card';
-        card.innerHTML = `
-          <img src="${app.iconData}" alt="${app.title}" />
-          <h3>${app.title}</h3>
-        `;
-        card.addEventListener('click', () => openDetailModal(app));
-        grid.appendChild(card);
-      });
-    }
+      // Scales and center-crops an uploaded image file to a crisp 192x192 square
+      resizeIcon(file, size = 192) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          const objectUrl = URL.createObjectURL(file);
 
-    // --- Import Flow ---
-    document.getElementById('btn-import').addEventListener('click', async () => {
-      try {
-        const [fileHandle] = await window.showOpenFilePicker({
-          types: [{ description: 'HTML Files', accept: { 'text/html': ['.html', '.htm'] } }]
+          img.onload = () => {
+            URL.revokeObjectURL(objectUrl);
+
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Center-crop to a square so non-square icons never stretch
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL('image/png'));
+          };
+
+          img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error('Could not decode the selected image file.'));
+          };
+
+          img.src = objectUrl;
         });
-        pendingFileHandle = fileHandle;
-        document.getElementById('modal-add-app').showModal();
-      } catch (err) {
-        console.log('File selection cancelled:', err);
-      }
-    });
+      },
 
-    document.getElementById('btn-cancel-add').addEventListener('click', () => {
-      document.getElementById('modal-add-app').close();
-    });
+      async installApp({ title, description, iconData, sourceFileHandle }) {
+        const originalFile = await sourceFileHandle.getFile();
+        
+        // Prefix filename with timestamp so importing two "index.html" apps never overwrites the first
+        const safeFilename = `${Date.now()}_${originalFile.name}`;
 
-    document.getElementById('form-add-app').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const title = document.getElementById('input-title').value;
-      const desc = document.getElementById('input-desc').value;
-      const iconInput = document.getElementById('input-icon').files[0];
+        const targetHandle = await State.dirHandle.getFileHandle(safeFilename, { create: true });
+        const writable = await targetHandle.createWritable();
+        await writable.write(await originalFile.arrayBuffer());
+        await writable.close();
 
-      const iconData = await new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.readAsDataURL(iconInput);
-      });
+        State.apps.push({ title, description, iconData, htmlFile: safeFilename });
+        await this.saveManifest();
+      },
 
-      const originalFile = await pendingFileHandle.getFile();
-      const filename = originalFile.name;
-      const targetFileHandle = await dirHandle.getFileHandle(filename, { create: true });
-      const writable = await targetFileHandle.createWritable();
-      await writable.write(await originalFile.arrayBuffer());
-      await writable.close();
+      async removeApp(appToRemove) {
+        try {
+          await State.dirHandle.removeEntry(appToRemove.htmlFile);
+        } catch (err) {
+          console.warn('File already missing from disk:', err);
+        }
 
-      appsData.push({ title, description: desc, iconData, htmlFile: filename });
-      await writeAppsJson();
+        State.apps = State.apps.filter(app => app.htmlFile !== appToRemove.htmlFile);
+        await this.saveManifest();
+      },
 
-      document.getElementById('form-add-app').reset();
-      document.getElementById('modal-add-app').close();
-      renderGrid();
-    });
+      async launchApp(app) {
+        try {
+          const fileHandle = await State.dirHandle.getFileHandle(app.htmlFile);
+          const file = await fileHandle.getFile();
+          const htmlContent = await file.text();
 
-    // --- Detail, Execution & Uninstall Flow ---
-    function openDetailModal(app) {
-      selectedApp = app;
-      document.getElementById('detail-title').textContent = app.title;
-      document.getElementById('detail-desc').textContent = app.description;
-      document.getElementById('detail-img').src = app.iconData;
-      document.getElementById('modal-app-detail').showModal();
-    }
-
-    document.getElementById('btn-close-detail').addEventListener('click', () => {
-      document.getElementById('modal-app-detail').close();
-    });
-
-    document.getElementById('btn-launch').addEventListener('click', async () => {
-      if (!selectedApp) return;
-      try {
-        const fileHandle = await dirHandle.getFileHandle(selectedApp.htmlFile);
-        const file = await fileHandle.getFile();
-        const htmlContent = await file.text();
-
-        const newWin = window.open('about:blank', '_blank');
-
-        if (newWin) {
+          const newWin = window.open('about:blank', '_blank');
+          if (!newWin) {
+            alert('Popup blocker prevented launching the app. Please allow popups for UnifiedLauncher.');
+            return;
+          }
           newWin.document.open();
           newWin.document.write(htmlContent);
           newWin.document.close();
+        } catch (err) {
+          console.error('Launch error:', err);
+          alert(`Could not read "${app.htmlFile}". It may have been moved or deleted.`);
+        }
+      }
+    };
+
+    // =========================================================================
+    // 5. LAUNCHER UI (Safe DOM Rendering & Event Wiring)
+    // =========================================================================
+    const LauncherUI = {
+      showView(viewId) {
+        ['setup-view', 'reconnect-view', 'launcher-view'].forEach(id => {
+          document.getElementById(id).classList.toggle('hidden', id !== viewId);
+        });
+      },
+
+      renderGrid(filterQuery = '') {
+        const grid = document.getElementById('apps-grid');
+        const emptyState = document.getElementById('empty-state');
+        const emptyMsg = document.getElementById('empty-state-msg');
+
+        grid.innerHTML = ''; // Safe because we only clear here, never inject HTML strings
+
+        const query = filterQuery.trim().toLowerCase();
+        const filteredApps = State.apps.filter(app =>
+          app.title.toLowerCase().includes(query) ||
+          app.description.toLowerCase().includes(query)
+        );
+
+        // Toggle Empty State
+        if (filteredApps.length === 0) {
+          emptyState.classList.remove('hidden');
+          emptyMsg.textContent = State.apps.length === 0
+            ? 'No apps installed yet. Click "Import App" to add your first HTML app.'
+            : `No apps match "${filterQuery}".`;
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        // Build each card using safe DOM methods (zero innerHTML XSS risk)
+        filteredApps.forEach(app => {
+          const card = document.createElement('div');
+          card.className = 'app-card';
+
+          // Wrapper for the full-bleed icon + top-right glassmorphic settings cog
+          const iconWrapper = document.createElement('div');
+          iconWrapper.className = 'app-icon-wrapper';
+
+          const img = document.createElement('img');
+          img.className = 'app-icon';
+          img.alt = app.title;
+          img.onerror = () => {
+            img.onerror = null; // Prevent infinite loop if fallback ever fails
+            img.src = FALLBACK_ICON;
+          };
+          img.src = app.iconData;
+
+          // Glassmorphic settings cog button
+          const manageBtn = document.createElement('button');
+          manageBtn.type = 'button';
+          manageBtn.className = 'btn-manage';
+          manageBtn.title = 'App settings & info';
+          manageBtn.setAttribute('aria-label', `Manage ${app.title}`);
+
+          // Crisp inline SVG gear icon (works offline without external icon fonts)
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('width', '16');
+          svg.setAttribute('height', '16');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+
+          const circle = document.createElementNS(svgNS, 'circle');
+          circle.setAttribute('cx', '12');
+          circle.setAttribute('cy', '12');
+          circle.setAttribute('r', '3');
+
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', 'M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z');
+
+          svg.append(circle, path);
+          manageBtn.appendChild(svg);
+
+          manageBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevent launching the app when clicking the cog
+            this.openDetailModal(app);
+          });
+
+          iconWrapper.append(img, manageBtn);
+
+          // App title placed cleanly underneath the icon card
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'app-title';
+          titleEl.textContent = app.title;
+
+          card.addEventListener('click', () => FileStore.launchApp(app));
+
+          card.append(iconWrapper, titleEl);
+          grid.appendChild(card);
+        });
+      },
+
+      openDetailModal(app) {
+        State.selectedApp = app;
+        document.getElementById('detail-title').textContent = app.title;
+        document.getElementById('detail-desc').textContent = app.description;
+
+        const detailImg = document.getElementById('detail-img');
+        detailImg.onerror = () => {
+          detailImg.onerror = null;
+          detailImg.src = FALLBACK_ICON;
+        };
+        detailImg.src = app.iconData;
+
+        document.getElementById('modal-app-detail').showModal();
+      },
+
+      async bootLauncher() {
+        try {
+          await FileStore.loadManifest();
+          this.showView('launcher-view');
+          this.renderGrid();
+        } catch (err) {
+          console.error('Manifest load error:', err);
+          alert('Error reading apps.json: ' + err.message + '\n\nFix the JSON syntax in your folder and reload.');
+        }
+      },
+
+      bindEvents() {
+        // Folder selection
+        document.getElementById('btn-select-dir').addEventListener('click', async () => {
+          try {
+            if (typeof window.showDirectoryPicker !== 'function') {
+              alert('showDirectoryPicker is not available in this context. Make sure this file is opened in a full Chrome tab.');
+              return;
+            }
+            const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+            let hasAppsJson = false;
+            try {
+              await handle.getFileHandle('apps.json', { create: false });
+              hasAppsJson = true;
+            } catch (_) {}
+
+            if (!hasAppsJson) {
+              const ok = confirm("Selected folder has no 'apps.json'. Initialize this folder for UnifiedFront?");
+              if (!ok) return;
+            }
+
+            State.dirHandle = handle;
+            await VaultDB.saveHandle(handle);
+            await this.bootLauncher();
+          } catch (err) {
+            console.error('Directory selection failed:', err);
+            if (err.name !== 'AbortError') {
+              alert(`${err.name}: ${err.message}`);
+            }
+          }
+        });
+
+        // Reconnect saved folder
+        document.getElementById('btn-reconnect').addEventListener('click', async () => {
+          try {
+            if (!State.dirHandle) {
+              alert('No saved directory handle found. Use "Select Apps Directory" instead.');
+              return;
+            }
+            const perm = await State.dirHandle.requestPermission({ mode: 'readwrite' });
+            if (perm === 'granted') {
+              await this.bootLauncher();
+            }
+          } catch (err) {
+            console.error('Reconnect failed:', err);
+            alert(`${err.name}: ${err.message}`);
+          }
+        });
+
+        // Live search filter
+        document.getElementById('search-input').addEventListener('input', (e) => {
+          this.renderGrid(e.target.value);
+        });
+
+        // Import modal open/close
+        document.getElementById('btn-import').addEventListener('click', async () => {
+          try {
+            const [fileHandle] = await window.showOpenFilePicker({
+              types: [{ description: 'HTML Files', accept: { 'text/html': ['.html', '.htm'] } }]
+            });
+            State.pendingFileHandle = fileHandle;
+            document.getElementById('modal-add-app').showModal();
+          } catch (err) {
+            console.error('Import picker failed:', err);
+            if (err.name !== 'AbortError') {
+              alert(`${err.name}: ${err.message}`);
+            }
+          }
+        });
+
+        document.getElementById('btn-cancel-add').addEventListener('click', () => {
+          document.getElementById('modal-add-app').close();
+        });
+
+        // Save imported app (with 192x192 icon downscaling)
+        document.getElementById('form-add-app').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          try {
+            const title = document.getElementById('input-title').value;
+            const description = document.getElementById('input-desc').value;
+            const iconFile = document.getElementById('input-icon').files[0];
+
+            const iconData = await FileStore.resizeIcon(iconFile, 192);
+
+            await FileStore.installApp({
+              title,
+              description,
+              iconData,
+              sourceFileHandle: State.pendingFileHandle
+            });
+
+            document.getElementById('form-add-app').reset();
+            document.getElementById('modal-add-app').close();
+            document.getElementById('search-input').value = '';
+            this.renderGrid();
+          } catch (err) {
+            console.error('Install failed:', err);
+            alert(`${err.name}: ${err.message}`);
+          }
+        });
+
+        // Detail modal buttons
+        document.getElementById('btn-close-detail').addEventListener('click', () => {
+          document.getElementById('modal-app-detail').close();
+        });
+
+        document.getElementById('btn-launch').addEventListener('click', () => {
+          if (State.selectedApp) FileStore.launchApp(State.selectedApp);
+        });
+
+        document.getElementById('btn-uninstall').addEventListener('click', async () => {
+          if (!State.selectedApp) return;
+          const ok = confirm(`Uninstall "${State.selectedApp.title}" and delete its file from your folder?`);
+          if (!ok) return;
+
+          await FileStore.removeApp(State.selectedApp);
+          document.getElementById('modal-app-detail').close();
+          this.renderGrid(document.getElementById('search-input').value);
+        });
+      }
+    };
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    async function initLauncher() {
+      LauncherUI.bindEvents();
+      try {
+        State.dirHandle = await VaultDB.getHandle();
+        if (State.dirHandle) {
+          const status = await State.dirHandle.queryPermission({ mode: 'readwrite' });
+          if (status === 'granted') {
+            await LauncherUI.bootLauncher();
+          } else {
+            LauncherUI.showView('reconnect-view');
+          }
         } else {
-          alert('Popup blocker blocked launching the app. Please allow popups for this site.');
+          LauncherUI.showView('setup-view');
         }
       } catch (err) {
-        console.error('Failed to launch application:', err);
-        alert('Could not read or launch the selected HTML file.');
+        console.error('Startup VaultDB check failed:', err);
+        LauncherUI.showView('setup-view');
       }
-    });
+    }
 
-    // --- Uninstall App Handler ---
-    document.getElementById('btn-uninstall').addEventListener('click', async () => {
-      if (!selectedApp) return;
-
-      const confirmed = confirm(`Are you sure you want to uninstall "${selectedApp.title}"? This will delete the HTML file from your directory.`);
-      if (!confirmed) return;
-
-      try {
-        // Delete the HTML file from local directory
-        await dirHandle.removeEntry(selectedApp.htmlFile);
-      } catch (err) {
-        console.warn('HTML file could not be removed or was already deleted:', err);
-      }
-
-      // Remove from appsData array and update apps.json
-      appsData = appsData.filter(app => app.htmlFile !== selectedApp.htmlFile);
-      await writeAppsJson();
-
-      document.getElementById('modal-app-detail').close();
-      renderGrid();
-    });
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initLauncher);
+    } else {
+      initLauncher();
+    }
   </script>
 </body>
 </html>
