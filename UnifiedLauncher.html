@@ -41,7 +41,7 @@
         background: radial-gradient(circle at center, #0003be 0%, #05052b 35%, #000000 55%);
       }
 
-      #hero-card {
+      .hero-card {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -57,7 +57,7 @@
         max-height: 25vh;
       }
 
-      #hero-card2 {
+      .hero-card2 {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -232,7 +232,7 @@
 
   <!-- View 1: Initial Folder Setup -->
   <section id="setup-view" class="view-centered">
-    <div id="hero-card">
+    <div class="hero-card">
       <h1>UnifiedLauncher</h1>
       <p>Select a local directory to store and launch your web apps.</p>
       <button id="btn-select-dir">Select Apps Directory</button>
@@ -241,7 +241,7 @@
 
   <!-- View 2: Reconnect Permission Prompt -->
   <section id="reconnect-view" class="view-centered hidden">
-    <div id="hero-card">
+    <div class="hero-card">
       <h2>Restore Apps Directory</h2>
       <p>Grant permission to access your saved apps folder.</p>
       <button id="btn-reconnect">Grant Directory Access</button>
@@ -269,27 +269,29 @@
 
   <!-- Modal 1: Import App -->
   <dialog id="modal-add-app">
-    <form id="form-add-app">
-      <h3>Import App Details</h3>
-      <label for="input-title">App Title</label>
-      <input type="text" id="input-title" required />
+    <div class="hero-card2">
+      <form id="form-add-app">
+        <h3>Import App Details</h3>
+        <label for="input-title">App Title</label>
+        <input type="text" id="input-title" required />
 
-      <label for="input-desc">Description</label>
-      <textarea id="input-desc" rows="3" required></textarea>
+        <label for="input-desc">Description</label>
+        <textarea id="input-desc" rows="3" required></textarea>
 
-      <label for="input-icon">App Icon (Image)</label>
-      <input type="file" id="input-icon" accept="image/*" required />
+        <label for="input-icon">App Icon (Image)</label>
+        <input type="file" id="input-icon" accept="image/*" required />
 
-      <div class="dialog-actions">
-        <button type="button" id="btn-cancel-add">Cancel</button>
-        <button type="submit">Save &amp; Import</button>
-      </div>
-    </form>
+        <div class="dialog-actions">
+          <button type="button" id="btn-cancel-add">Cancel</button>
+          <button type="submit">Save &amp; Import</button>
+        </div>
+      </form>
+    </div>
   </dialog>
 
   <!-- Modal 2: Manage / Info / Uninstall -->
   <dialog id="modal-app-detail">
-    <div id="hero-card2" class="detail-content">
+    <div class="hero-card2" class="detail-content">
       <img id="detail-img" src="" alt="App Icon" class="detail-icon" />
       <h2 id="detail-title"></h2>
       <p id="detail-desc"></p>
